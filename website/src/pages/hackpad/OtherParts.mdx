@@ -1,0 +1,82 @@
+# Adding in other components!
+
+The hackpad kit comes with more than just a few keyswitches! It comes with RGB LEDs, Rotary encoders, and a fancy 128x32 OLED screen!
+
+The Orpheuspad example I designed has examples of every single one - I would also recommend looking at other repositories for inspo!
+
+{/* (gif) */}
+
+As with anything, make sure to ask in [#hackpad](https://hackclub.enterprise.slack.com/archives/C07LESGH0B0) if you ever have any questions!
+
+{/* ## Silkscreen art!
+
+TODO: write about how to add silkscreen art in figma!
+
+By default, PCBs are _really_ boring */}
+
+## 4+ keys / Matrix wiring
+
+If you're using 4+ keys, you should use [matrix wiring!](https://docs.qmk.fm/how_a_matrix_works). Check out the tutorials in the [resources](/resources) section to get an idea of what that might look like
+
+The tl;dr is that instead of wiring each switch to a unique pin, you can set them up in a 2D grid and pinpoint the specific switch being pressed based on which 2 pins activated!
+
+For example, if you wanted to wire 16 switches, you can wire them as a 4x4 matrix and only use 8 pins instead of having 1 pin for every single switch.
+
+You'll need diodes to do this. The specific diode that comes with the kit is a 1N4148 diode from onsemi. Datasheet [here](https://www.onsemi.com/download/data-sheet/pdf/1n914-d.pdf)
+
+For the footprint, I would recommend using `Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal`. You can use longer ones if you'd like for the aesthetic, but I find this one tends to work the best when assembling - do not use anything shorter, you'll have a pretty hard time if you do.
+
+## Rotary encoders
+
+Rotary encoders are knobs like [these](https://www.adafruit.com/product/377) - they turn both ways, and have a button you can press!
+
+The specific one we're using is the EC11E with a D-shaft that's 20mm long. You can find an exact CAD model in the [GitHub repository!](https://github.com/hackclub/hackpad/tree/clean/extras)
+
+I would recommend using the symbol `RotaryEncoder_Switch` and the footprint `RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm` - you'll have to install this as a separate library, check out the [resources](/resources) section!
+
+You _may_ see some implementations include pull-up resistors. This is not necessary for us since our microcontroller (the rp2040) has built-in pull up resistors.
+
+Firmware implementation info can be found here:
+
+[QMK](https://docs.qmk.fm/features/encoders) [KMK](https://github.com/KMKfw/kmk_firmware/blob/main/docs/en/encoder.md) [ZMK](https://zmk.dev/docs/development/hardware-integration/encoders)
+
+## SK6812MINI-E RGB LEDs
+
+These are the RGB LEDs that come with the hackpad kit! Each one has a super tiny microcontroller inside, so you can chain them together control all of them with only 1 pin of your micrcontroller!
+
+They have 4 pins - 1 5v power (VCC), 1 ground (GND), 1 for data coming in (DIN), and 1 for data going out of the LED (DOUT).
+
+KiCAD doesn't have the library for the footprint of these by default, but it comes with the KiCAD care package you can find in the "resources" section! It's called SK6812MINI-**E**, _NOT_ SK6812MINI (make sure your symbol and both footprint both say SK6812MINI-E)
+
+**IMPORTANT**: Make sure your pinout matches the following screenshot _exactly:_
+
+![screenshot of SK6812MINI E](/docs/v3/sk6812minie.png)
+
+Notice the small notch/cut on the bottom right corner - your LEDs _will_ not work if it's in a different orientation!
+
+## OLED Display
+
+OLED Displays are small screens that can display various pieces of info! Here's a cat animation I had earlier
+
+![image](https://cdn.hackclub.com/019faf6a-022d-7909-9c6d-6f1912a29d63/hackpad_fix.gif)
+
+{/* 
+<video controls className="w-full max-w-full h-auto rounded-sm">
+    <source
+        src="https://cdn.hackclub.com/019c1b00-538c-7a58-a621-12ec0ac71655/pxl_20241115_191000789.mp4"
+        type="video/mp4"
+    />
+    Your browser does not support the video element.
+</video> */}
+
+For footprint, you can actually just use a 4 pin header! This is because the module uses a standard 2.54mm 4 pin header, there's no fancy external footprint needed
+
+The most important thing to note is to make sure that you make sure the pin order is correct. Some pictures you'll see online will feature the 4 pins in different orientations, make sure it is GND-VCC-SCL-SDA.
+
+![picture of oled](/docs/v3/oled.png)
+
+_the actual OLED you'll get will have a blue PCB - this picture is just to illustrate the pinout_
+
+Additionally, pull-up resistors are _not_ necessary! The microcontroller we're using is based on the [Raspberry Pi RP2040](https://www.raspberrypi.com/products/rp2040/), which has built-in pullup resistors on every pin - this means you don't need to manually add resistors.
+
+As always, make sure to ask in [#hackpad](https://hackclub.enterprise.slack.com/archives/C07LESGH0B0) if you need any help!

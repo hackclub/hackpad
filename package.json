@@ -1,0 +1,13 @@
+{
+  "name": "hackpad-monorepo",
+  "private": true,
+  "workspaces": [
+    "website",
+    "server"
+  ],
+  "scripts": {
+    "dev": "bun run --filter '*' dev",
+    "build": "bun run --cwd website build",
+    "lint": "bun run --cwd website lint"
+  }
+}
