@@ -1,21 +1,68 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --font-*: initial;
+  --font-mono: 'Ubuntu Mono', monospace;
+  --font-sans: 'Poppins', sans-serif;
+}
+
+/* keeps the v3 default border color, v4 defaults to currentcolor */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 body {
-  /* background-color: #150C21; */
-  background-image: url("/bg-light.svg");
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  background-position-x: center;
+    /* background-color: #150C21; */
+    background-image: url("/bg-light.svg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position-x: center;
 }
 
 @keyframes title {
 }
 
+.prose img {
+    @apply rounded-md shadow-lg ring-1 ring-slate-700/30 h-auto mx-auto;
+    max-width: calc(100% - 2rem);
+}
+
+.prose :is(h1, h2, h3, h4, h5, h6) {
+    scroll-margin-top: 7rem;
+}
+
 a {
-  color: #155e75;
-  /* text-decoration-line: underline; */
-  font-weight: bold;
+    color: #155e75;
+    /* text-decoration-line: underline; */
+    font-weight: bold;
+}
+
+.prose a {
+    color: #155e75;
+    /* text-decoration-line: underline; */
+    font-weight: bold;
+    @apply no-underline;
+}
+
+.prose code {
+    @apply bg-slate-500/20 p-1 rounded-sm font-mono font-normal;
+    font-weight: 500 !important;
+}
+
+.prose code::before,
+.prose code::after {
+    content: none;
+}
+
+.prose hr {
+    @apply border-none h-1 bg-slate-700/30 rounded-full;
 }
