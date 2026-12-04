@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 
 interface Heading {
     id: string;
@@ -21,6 +21,8 @@ const TableOfContents = () => {
             text: el.textContent ?? "",
             level: Number(el.tagName[1]),
         }));
+        // headings only exist in the dom after the mdx page renders
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setHeadings(found);
 
         if (found.length === 0) return;

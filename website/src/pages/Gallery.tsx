@@ -49,14 +49,14 @@ const Gallery = () => {
                         {Array.from({ length: 8 }).map((_, i) => (
                             <div
                                 key={i}
-                                className="bg-slate-100 border-4 border-slate-300 rounded-sm animate-pulse aspect-square"
+                                className="bg-slate-100 border-4 border-slate-300 rounded-xs animate-pulse aspect-square"
                             />
                         ))}
                     </div>
                 )}
 
                 {error && (
-                    <div className="border-4 border-dashed border-red-400 bg-red-50 p-6 rounded-sm text-red-700">
+                    <div className="border-4 border-dashed border-red-400 bg-red-50 p-6 rounded-xs text-red-700">
                         <p className="font-bold">Failed to load gallery</p>
                         <p className="text-sm mt-1">{error}</p>
                         <p className="text-sm mt-2 text-slate-500">

@@ -28,7 +28,7 @@ const GalleryCard = ({ hackpad }: { hackpad: Hackpad }) => {
     const currentImage = images[imgIndex];
 
     return (
-        <div className="bg-white border-4 border-slate-700 rounded-sm flex flex-col overflow-hidden font-sans">
+        <div className="bg-white border-4 border-slate-700 rounded-xs flex flex-col overflow-hidden font-sans">
             {/* Image */}
             <div className="relative bg-slate-100 aspect-square overflow-hidden">
                 {currentImage ? (

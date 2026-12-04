@@ -18,7 +18,7 @@ export default function NotFound() {
 
       <main className="flex-1 flex items-center justify-center px-6">
         <div className="text-center text-slate-950 font-mono max-w-2xl mt-24">
-          <div className="inline-block bg-green-400 border-4 border-black border-dashed rounded-sm px-4 py-2 mb-4">
+          <div className="inline-block bg-green-400 border-4 border-black border-dashed rounded-xs px-4 py-2 mb-4">
             <h1 className="text-4xl sm:text-6xl font-bold">404</h1>
           </div>
           <p className="text-xl sm:text-2xl font-semibold mb-3">
@@ -29,13 +29,13 @@ export default function NotFound() {
           </p>
 
           <div className="flex flex-wrap justify-center gap-3">
-            <a href="/" className="bg-red-500 text-slate-50 font-semibold border-4 border-black rounded-sm px-4 py-2">
+            <a href="/" className="bg-red-500 text-slate-50 font-semibold border-4 border-black rounded-xs px-4 py-2">
               Back to home
             </a>
-            <a href="/guide" className="bg-yellow-300 text-black font-semibold border-4 border-black rounded-sm px-4 py-2">
+            <a href="/guide" className="bg-yellow-300 text-black font-semibold border-4 border-black rounded-xs px-4 py-2">
               Open guide
             </a>
-            <a href="/gallery" className="bg-green-200 text-black font-semibold border-4 border-black rounded-sm px-4 py-2">
+            <a href="/gallery" className="bg-green-200 text-black font-semibold border-4 border-black rounded-xs px-4 py-2">
               View gallery
             </a>
           </div>

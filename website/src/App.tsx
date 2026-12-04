@@ -18,12 +18,12 @@ export default function App() {
             <div className="flex justify-center text-center">
                 <div className="mt-16 text-slate-950 mx-8 md:max-w-6xl font-mono">
                     <div className="flex justify-center items-center align-middle">
-                        <div className="bg-green-400 inline-block py-2 px-4 mb-8 rounded-sm">
+                        <div className="bg-green-400 inline-block py-2 px-4 mb-8 rounded-xs">
                             <h1 className="text-5xl sm:text-6xl font-bold">
                                 HACKPAD
                             </h1>
                         </div>
-                        <div className="border-4 border-dashed border-black bg-green-200 px-2 rounded-sm absolute -rotate-12 text-4xl ml-56 mt-16">
+                        <div className="border-4 border-dashed border-black bg-green-200 px-2 rounded-xs absolute -rotate-12 text-4xl ml-56 mt-16">
                             v6!
                         </div>
                     </div>
@@ -41,21 +41,21 @@ export default function App() {
                                 <h3>Design a PCB</h3>
                                 <img
                                     src="pcb_design_2.png"
-                                    className="max-h-56 sm:max-h-80 md:max-h-96 rounded-sm my-2 border-slate-600 border-4 p-1 sm:p-2 border-dashed"
+                                    className="max-h-56 sm:max-h-80 md:max-h-96 rounded-xs my-2 border-slate-600 border-4 p-1 sm:p-2 border-dashed"
                                 ></img>
                             </div>
                             <div>
                                 <h3>Build a case</h3>
                                 <img
                                     src="cad_design_2.png"
-                                    className="max-h-56 sm:max-h-80 md:max-h-96 rounded-sm my-2 border-slate-600 border-4 p-1 sm:p-2 border-dashed"
+                                    className="max-h-56 sm:max-h-80 md:max-h-96 rounded-xs my-2 border-slate-600 border-4 p-1 sm:p-2 border-dashed"
                                 ></img>
                             </div>
                             <div>
                                 <h3>Code firmware</h3>
                                 <img
                                     src="firmware_3.png"
-                                    className="max-h-56 sm:max-h-80 md:max-h-96 rounded-sm my-2 border-slate-600 border-4 p-1 sm:p-2 border-dashed"
+                                    className="max-h-56 sm:max-h-80 md:max-h-96 rounded-xs my-2 border-slate-600 border-4 p-1 sm:p-2 border-dashed"
                                 ></img>
                             </div>
                         </div>
@@ -65,7 +65,7 @@ export default function App() {
                                 <div className="inline-flex flex-col items-stretch lg:flex-row lg:items-start gap-3 lg:gap-4">
                                     <EmailSignup />
                                     <a href="/guide">
-                                        <p className="text-xl sm:text-2xl text-center bg-red-500 hover:bg-red-600  text-slate-50 sm:max-w-xl px-3 py-2 rounded-sm font-semibold border-black border-4">
+                                        <p className="text-xl sm:text-2xl text-center bg-red-500 hover:bg-red-600  text-slate-50 sm:max-w-xl px-3 py-2 rounded-xs font-semibold border-black border-4">
                                             Learn how to make a hackpad ➜
                                         </p>
                                     </a>

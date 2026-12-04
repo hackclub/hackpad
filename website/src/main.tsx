@@ -20,7 +20,8 @@ import Faq2 from "./pages/hackboard/Faq2.mdx";
 import DocPage from "./layouts/DocPage.tsx";
 import SideBarKeyboard from "./components/SideBarKeyboard.tsx";
 import SideBar from "./components/SideBar.tsx";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createBrowserRouter } from "react-router";
+import { RouterProvider } from "react-router/dom";
 import "./index.css";
 
 import Gallery from "./pages/Gallery";

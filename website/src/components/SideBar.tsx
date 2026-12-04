@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { navLinks } from "../config/navLinks";
 
 const SideBar = () => {
@@ -10,7 +10,7 @@ const SideBar = () => {
                         <li key={link.href}>
                             <Link
                                 to={link.href}
-                                className="block py-2 px-4 rounded hover:bg-slate-200 transition-all text-slate-900 hover:text-cyan-800"
+                                className="block py-2 px-4 rounded-sm hover:bg-slate-200 transition-all text-slate-900 hover:text-cyan-800"
                             >
                                 {link.label}
                             </Link>

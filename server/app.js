@@ -1,19 +1,14 @@
 const express = require("express");
 const cors = require("cors");
-const path = require("path");
-const dotenv = require("dotenv");
-
-dotenv.config();
 
 const {
     fetchAllHackpads,
     fetchHackpadById,
     computeStats,
     createSignup,
-} = require("./lib/airtable");
+} = require("./airtable");
 
 const app = express();
-const PORT = process.env.PORT || 3000;
 
 // Behind a reverse proxy in prod, so req.ip reflects the real client
 app.set("trust proxy", 1);
@@ -49,6 +44,12 @@ function isCacheValid(key) {
 function setCache(key, data) {
     cache[key] = { data, timestamp: Date.now() };
 }
+
+// lets the vercel cdn hold read-only responses, since serverless instances don't share the in-memory cache
+app.use(["/api/gallery", "/api/stats"], (req, res, next) => {
+    res.set("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
+    next();
+});
 
 // API Routes
 app.get("/api/gallery", async (req, res) => {
@@ -165,15 +166,11 @@ app.post("/api/signup", async (req, res) => {
     }
 });
 
-// Serve static files from the built website
-const STATIC_PATH = path.join(__dirname, "../website/dist");
-app.use(express.static(STATIC_PATH));
+module.exports = app;
 
-// Fallback to index.html for SPA routing
-app.get("/{*path}", (req, res) => {
-    res.sendFile(path.join(STATIC_PATH, "index.html"));
-});
-
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-});
+if (require.main === module) {
+    const PORT = process.env.PORT || 3000;
+    app.listen(PORT, () => {
+        console.log(`Server is running on port ${PORT}`);
+    });
+}

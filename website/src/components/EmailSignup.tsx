@@ -49,7 +49,7 @@ export default function EmailSignup() {
             <label htmlFor="signup-email" className="sr-only">
                 Email address
             </label>
-            <div className="flex w-full border-black border-4 rounded-sm text-xl sm:text-2xl ">
+            <div className="flex w-full border-black border-4 rounded-xs text-xl sm:text-2xl ">
                 <input
                     id="signup-email"
                     type="email"
@@ -58,7 +58,7 @@ export default function EmailSignup() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     disabled={status === "loading"}
-                    className="min-w-0 flex-1 lg:flex-none lg:w-72 bg-slate-50 text-slate-950 px-3 py-2 placeholder:text-slate-400 focus:outline-none disabled:opacity-60"
+                    className="min-w-0 flex-1 lg:flex-none lg:w-72 bg-slate-50 text-slate-950 px-3 py-2 placeholder:text-slate-400 focus:outline-hidden disabled:opacity-60"
                 />
                 <button
                     type="submit"

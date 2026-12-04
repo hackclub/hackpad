@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { navLinks } from "../config/navLinks";
 
 const MobileNav = () => {
@@ -26,7 +26,7 @@ const MobileNav = () => {
                     />
                     <span
                         className={`block h-0.5 w-full bg-slate-700 transform transition-all duration-200 origin-center ${
-                            isOpen ? "-rotate-45 -translate-y-[9px]" : ""
+                            isOpen ? "-rotate-45 translate-y-[-9px]" : ""
                         }`}
                     />
                 </div>
@@ -52,7 +52,7 @@ const MobileNav = () => {
                             <li key={link.href}>
                                 <Link
                                     to={link.href}
-                                    className="block py-2 px-4 rounded hover:bg-slate-200 transition-all text-slate-900 hover:text-cyan-800"
+                                    className="block py-2 px-4 rounded-sm hover:bg-slate-200 transition-all text-slate-900 hover:text-cyan-800"
                                     onClick={() => setIsOpen(false)}
                                 >
                                     {link.label}

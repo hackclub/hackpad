@@ -1,7 +1,23 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
 @plugin '@tailwindcss/typography';
+
+@theme {
+  --font-*: initial;
+  --font-mono: 'Ubuntu Mono', monospace;
+  --font-sans: 'Poppins', sans-serif;
+}
+
+/* keeps the v3 default border color, v4 defaults to currentcolor */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 body {
     /* background-color: #150C21; */
@@ -38,7 +54,7 @@ a {
 }
 
 .prose code {
-    @apply bg-slate-500/20 p-1 rounded font-mono font-normal;
+    @apply bg-slate-500/20 p-1 rounded-sm font-mono font-normal;
     font-weight: 500 !important;
 }
 

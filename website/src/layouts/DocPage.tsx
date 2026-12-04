@@ -1,10 +1,11 @@
+import type { ComponentType } from "react";
 import OrpheusFlag from "/OrpheusFlag.svg";
 import MobileNav from "../components/MobileNav";
 import TableOfContents from "../components/TableOfContents";
-import { Outlet } from "react-router-dom";
-import { Link } from "react-router-dom";
+import { Outlet } from "react-router";
+import { Link } from "react-router";
 
-const DocPage = ({ SideBar }: { SideBar: any }) => {
+const DocPage = ({ SideBar }: { SideBar: ComponentType }) => {
     return (
         <div className="flex flex-col min-h-screen">
             {/* Header */}
@@ -13,7 +14,7 @@ const DocPage = ({ SideBar }: { SideBar: any }) => {
                     <h1 className="text-2xl font-bold font-mono flex justify-between ml-4">
                         <Link
                             to="/"
-                            className="text-black bg-green-400 hover:bg-green-500 px-2 py-1 rounded-sm my-2"
+                            className="text-black bg-green-400 hover:bg-green-500 px-2 py-1 rounded-xs my-2"
                         >
                             HACKPAD
                         </Link>

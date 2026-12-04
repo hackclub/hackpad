@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 const SideBarKeyboard = () => {
   return (
@@ -6,17 +6,17 @@ const SideBarKeyboard = () => {
       <nav>
         <ul>
           <li>
-            <Link to="/keyboard" className="block py-2 px-4 rounded hover:bg-slate-200 transition-all text-slate-900 hover:text-cyan-800">
+            <Link to="/keyboard" className="block py-2 px-4 rounded-sm hover:bg-slate-200 transition-all text-slate-900 hover:text-cyan-800">
               Keyboard Overview
             </Link>
           </li>
           <li>
-            <Link to="/keyboard/faq" className="block py-2 px-4 rounded hover:bg-slate-200 transition-all text-slate-900 hover:text-cyan-800">
+            <Link to="/keyboard/faq" className="block py-2 px-4 rounded-sm hover:bg-slate-200 transition-all text-slate-900 hover:text-cyan-800">
               FAQ v2
             </Link>
           </li>
           <li>
-            <Link to="/guide" className="block py-2 px-4 rounded hover:bg-slate-200 transition-all text-red-400 hover:text-red-500">
+            <Link to="/guide" className="block py-2 px-4 rounded-sm hover:bg-slate-200 transition-all text-red-400 hover:text-red-500">
               Back to macropads
             </Link>
           </li>

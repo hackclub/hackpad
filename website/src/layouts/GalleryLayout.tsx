@@ -10,7 +10,7 @@ const GalleryLayout = ({ children }: { children: React.ReactNode }) => {
                     <h1 className="text-2xl font-bold font-mono flex justify-between ml-4">
                         <a
                             href="/"
-                            className="text-black bg-green-400 hover:bg-green-500 px-2 py-1 rounded-sm my-2"
+                            className="text-black bg-green-400 hover:bg-green-500 px-2 py-1 rounded-xs my-2"
                         >
                             HACKPAD
                         </a>
