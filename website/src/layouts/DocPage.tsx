@@ -1,4 +1,4 @@
-import OrpheusFlag from "/OrpheusFlag.svg";
+import HackClubFlag from "../components/HackClubFlag";
 import MobileNav from "../components/MobileNav";
 import TableOfContents from "../components/TableOfContents";
 import { Outlet } from "react-router-dom";
@@ -17,10 +17,7 @@ const DocPage = ({ SideBar }: { SideBar: any }) => {
                         >
                             HACKPAD
                         </Link>
-                        <img
-                            src={OrpheusFlag}
-                            className="max-w-12 sm:max-w-24 hidden sm:right-20 sm:block absolute"
-                        ></img>
+                        <HackClubFlag className="absolute top-0 sm:right-20 hidden sm:block w-12 sm:w-20" />
 
                         <a
                             href="https://github.com/hackclub/hackpad"

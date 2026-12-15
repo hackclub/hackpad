@@ -73,7 +73,7 @@ You'll also need to download a couple libraries!
 
 Download `kicad_care_package.zip` from the [releases](https://github.com/hackclub/hackpad/releases) tab!
 
-You'll have ot unzip it, and then add it to your project library - there's a ton of tutorials on youtube on how to do that!
+You'll have ot unzip it, and then add it to your project library - there's a ton of tutorials on youtube on how to do that! It'll depend on your version of KiCAD.
 
 _for those of you curious: this is just a cherry-picked XIAO footprint from Seeed Studio, and a fixed SK6812MINI-E footprint for the reverse mount version_
 
@@ -111,8 +111,8 @@ Schematics consists of symbols & wires. Symbols represent your components
 
 Once you're in, press the A key on your keyboard. This should open up a menu where you can add **symbols** for your different components! Search for the following to add them:
 
-- SW_Push
--
+- SW_Push (your switches)
+- seeed (your microcontroller, that actually controls the thing!)
 
 Start by placing these symbols down. They don't have to be in any particular order, but place them somewhat close together. Here's what I landed with!
 
@@ -120,9 +120,19 @@ Start by placing these symbols down. They don't have to be in any particular ord
 
 _To rotate the symbols, click R. And to mirror them, click X._
 
+Next, you're going to have to draw connections! Draw a connection to the pins on one side of the button:
+
+And then connect the
+
+(To get a GND symbol for ground, press P and search for it!)
+
 ### Assigning footprints
 
 Once you're done with your schematic, you need to actually define what physical part maps to each symbol; otherwise it doesn't really mean much!
+
+**Footprints** are what actually get physically drawn on the PCB
+
+Hit this button in the top right
 
 ### Placing parts & routing
 
