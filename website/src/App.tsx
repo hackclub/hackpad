@@ -1,17 +1,12 @@
 import NavBar from "./components/NavBar";
 import Footer from "./components/Footer";
 import EmailSignup from "./components/EmailSignup";
-import OrpheusFlag from "/OrpheusFlag.svg";
+import HackClubFlag from "./components/HackClubFlag";
 
 export default function App() {
     return (
         <div>
-            <div>
-                <img
-                    src={OrpheusFlag}
-                    className="max-w-20 sm:max-w-36 left-4 sm:left-12 absolute"
-                ></img>
-            </div>
+            <HackClubFlag className="absolute top-0 left-4 sm:left-12 z-50 w-20 sm:w-32" />
             <div className="fixed max-w-48 right-4 sm:right-5 md:right-10">
                 <NavBar />
             </div>
@@ -29,33 +24,39 @@ export default function App() {
                     </div>
                     <img
                         src="orpheuspadpic.png"
-                        className="w-full max-w-xl mx-auto"
-                    ></img>
+                        alt="OrpheusPad: a red and black macropad with four keys and a rotary knob"
+                        width={1215}
+                        height={1021}
+                        className="w-full h-auto max-w-xl mx-auto"
+                    />
                     {/* <div className="absolute right-8 top-36 sm-rotate-12">
             <p>get your own macropad!</p>
           </div> */}
                     <div>
                         {/* <h2 className="text-3xl">How does it work?</h2> */}
-                        <div className="flex flex-row items-center justify-center space-x-4 sm:space-x-8 sm:space-y-6 md:space-y-0 py-6 text-md sm:text-2xl font-semibold">
+                        <div className="flex flex-row items-end justify-center gap-3 sm:gap-8 py-6 text-sm sm:text-2xl font-medium">
                             <div>
                                 <h3>Design a PCB</h3>
                                 <img
                                     src="pcb_design_2.png"
-                                    className="max-h-56 sm:max-h-80 md:max-h-96 rounded-xs my-2 border-slate-600 border-4 p-1 sm:p-2 border-dashed"
+                                    alt="A macropad PCB layout in KiCad"
+                                    className="max-h-56 sm:max-h-80 md:max-h-96 rounded-xs my-2 border-slate-600 border-4 p-1 border-dashed"
                                 ></img>
                             </div>
                             <div>
                                 <h3>Build a case</h3>
                                 <img
                                     src="cad_design_2.png"
-                                    className="max-h-56 sm:max-h-80 md:max-h-96 rounded-xs my-2 border-slate-600 border-4 p-1 sm:p-2 border-dashed"
+                                    alt="A 3D-modelled macropad case in CAD"
+                                    className="max-h-56 sm:max-h-80 md:max-h-96 rounded-xs my-2 border-slate-600 border-4 p-1 border-dashed"
                                 ></img>
                             </div>
                             <div>
                                 <h3>Code firmware</h3>
                                 <img
                                     src="firmware_3.png"
-                                    className="max-h-56 sm:max-h-80 md:max-h-96 rounded-xs my-2 border-slate-600 border-4 p-1 sm:p-2 border-dashed"
+                                    alt="Python keyboard firmware for the macropad"
+                                    className="max-h-56 sm:max-h-80 md:max-h-96 rounded-xs my-2 border-slate-600 border-4 p-1 border-dashed"
                                 ></img>
                             </div>
                         </div>
@@ -102,16 +103,25 @@ export default function App() {
                             Hackpad is a You Ship, We Ship (YSWS) where you can
                             learn how to make your own macropad, and then we
                             ship <b className="font-bold">your</b> design to
-                            you! Join <a>#hackpad</a> in the slack to stay up to
+                            you! Join{" "}
+                            <a
+                                href="https://hackclub.enterprise.slack.com/archives/C07LESGH0B0"
+                                target="_blank"
+                                rel="noreferrer noopener"
+                            >
+                                #hackpad
+                            </a>{" "}
+                            in the slack to stay up to
                             date and see what other people are working on!
                         </p>
-                        <br></br>
-                        <p>
-                            A macropad is a small, minified keyboard that you
-                            can program to do <i>anything</i> you want it to!
-                            People mainly use them for shortcuts, custom
-                            keybinds, typing whole sentences, and even a MIDI
-                            controller! Some amazing examples:
+                        <div className="mt-6">
+                            <p>
+                                A macropad is a small, minified keyboard that
+                                you can program to do <i>anything</i> you want
+                                it to! People mainly use them for shortcuts,
+                                custom keybinds, typing whole sentences, and
+                                even a MIDI controller! Some amazing examples:
+                            </p>
                             <div className="flex justify-center py-6">
                                 <div className="text-left ml-10">
                                     <ul className="list-disc inline-block mr-12 underline">
@@ -152,7 +162,7 @@ export default function App() {
                                     </ul>
                                 </div>
                             </div>
-                        </p>
+                        </div>
                     </div>
                     {/* <div>
                         <h2 className="text-2xl py-3 font-semibold">
@@ -242,7 +252,7 @@ export default function App() {
                     <div>
                         <h2 className="text-xl py-3">What's new in V6?</h2>
                         <p>
-                            Hackpad is now it's own program again, and there's a
+                            Hackpad is now its own program again, and there's a
                             revamped guide! You can only do hackpad once.
                         </p>
                     </div>

@@ -1,15 +1,12 @@
 import NavBar from "../components/NavBar";
 import Footer from "../components/Footer";
-import OrpheusFlag from "/OrpheusFlag.svg";
+import HackClubFlag from "../components/HackClubFlag";
 
 export default function NotFound() {
   return (
     <div className="min-h-screen flex flex-col">
       <div>
-        <img
-          src={OrpheusFlag}
-          className="max-w-20 sm:max-w-36 left-4 sm:left-12 absolute"
-        />
+        <HackClubFlag className="absolute top-0 left-4 sm:left-12 z-50 w-20 sm:w-32" />
       </div>
 
       <div className="fixed max-w-48 right-4 sm:right-5 md:right-10">

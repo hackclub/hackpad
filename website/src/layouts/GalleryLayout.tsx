@@ -1,23 +1,21 @@
-import OrpheusFlag from "/OrpheusFlag.svg";
+import HackClubFlag from "../components/HackClubFlag";
 import MobileNav from "../components/MobileNav";
 import SideBar from "../components/SideBar";
+import { Link } from "react-router";
 
 const GalleryLayout = ({ children }: { children: React.ReactNode }) => {
     return (
         <div className="flex flex-col min-h-screen">
-            <header className="bg-slate-100 text-white fixed top-0 z-10 w-full border-b-4 border-slate-500 border-dashed">
+            <header className="bg-slate-100 text-white fixed top-0 z-10 w-full border-b-2 border-slate-500/50 border">
                 <div>
                     <h1 className="text-2xl font-bold font-mono flex justify-between ml-4">
-                        <a
-                            href="/"
+                        <Link
+                            to="/"
                             className="text-black bg-green-400 hover:bg-green-500 px-2 py-1 rounded-xs my-2"
                         >
                             HACKPAD
-                        </a>
-                        <img
-                            src={OrpheusFlag}
-                            className="max-w-12 sm:max-w-24 hidden sm:right-20 sm:block absolute"
-                        />
+                        </Link>
+                        <HackClubFlag className="absolute top-0 sm:right-20 hidden sm:block w-12 sm:w-20" />
                         <a
                             href="https://github.com/hackclub/hackpad"
                             target="_blank"

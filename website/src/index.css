@@ -31,6 +31,43 @@ body {
 @keyframes title {
 }
 
+/* Browser surfaces, themed from DESIGN.md */
+:focus-visible {
+    outline: 3px solid #155e75;
+    outline-offset: 3px;
+}
+
+::selection {
+    background-color: #bbf7d0;
+    color: #020617;
+}
+
+/* Hack Club flag: waves on hover, like hackclub.com */
+@keyframes wave-flag {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(-5deg);
+    }
+}
+
+.hc-flag {
+    transform-origin: top left;
+}
+
+.hc-flag:hover,
+.hc-flag:focus-visible {
+    animation: wave-flag 0.5s linear infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hc-flag:hover,
+    .hc-flag:focus-visible {
+        animation: none;
+    }
+}
+
 .prose img {
     @apply rounded-md shadow-lg ring-1 ring-slate-700/30 h-auto mx-auto;
     max-width: calc(100% - 2rem);
